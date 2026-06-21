@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package greeter;
+
+option go_package = "github.com/prithvipal/grpc-example/proto";
+
+// Demonstrates all four gRPC method types.
+service Greeter {
+  // 1. Unary RPC — single request, single response
+  rpc SayHello(HelloRequest) returns (HelloReply);
+
+  // 2. Server Streaming — single request, stream of responses
+  rpc SayHelloServerStream(HelloRequest) returns (stream HelloReply);
+
+  // 3. Client Streaming — stream of requests, single response
+  rpc SayHelloClientStream(stream HelloRequest) returns (HelloSummary);
+
+  // 4. Bidirectional Streaming — stream of requests, stream of responses
+  rpc SayHelloBidi(stream HelloRequest) returns (stream HelloReply);
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  string message = 1;
+}
+
+message HelloSummary {
+  int32 count = 1;
+  string summary = 2;
+}
